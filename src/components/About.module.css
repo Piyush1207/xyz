@@ -1,0 +1,222 @@
+.about {
+  --paper: #f1f0ec;
+  --muted: #a6a6a3;
+  --gutter: clamp(1.5rem, 8vw, 8rem);
+  background: #141414;
+  color: var(--paper);
+  position: relative;
+  isolation: isolate;
+}
+.intro {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: clamp(5rem, 10vh, 8rem) var(--gutter) 3rem;
+  background: linear-gradient(180deg, #999e9f 0%, #242424 15%, #141414 32%);
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.meta h2 {
+  font: inherit;
+  margin: 0;
+}
+.meta a {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid #777;
+  border-radius: 50%;
+}
+.manifesto {
+  font-size: clamp(2.8rem, 7.8vw, 9rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.075em;
+  margin: 0;
+}
+.line {
+  display: block;
+}
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 7vw, 8rem);
+  padding: 0 var(--gutter);
+  border-top: 1px solid #383838;
+  height: 100vh;
+  overflow-y: auto;
+}
+.sidebar {
+  position: relative;
+}
+.sideInner {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  padding: 5rem 0 3rem;
+}
+.eyebrow,
+.tags {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.sideTitle {
+  font-size: clamp(3rem, 6vw, 7rem);
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+.sidebar nav a {
+  display: grid;
+  grid-template-columns: 2rem 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #414141;
+  color: #a6a6a3;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.sidebar nav a span {
+  font-size: 0.75rem;
+}
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  color: var(--paper);
+}
+.track {
+  height: 2px;
+  background: #414141;
+}
+.progress {
+  height: 100%;
+  background: var(--paper);
+  transform-origin: left;
+}
+.chapter {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 0;
+  border-bottom: 1px solid #383838;
+  scroll-margin-top: 2rem;
+}
+.number {
+  display: block;
+  font-size: clamp(5rem, 12vw, 12rem);
+  line-height: 0.9;
+  letter-spacing: -0.09em;
+  color: #444;
+  margin-bottom: 2rem;
+}
+.chapter h3 {
+  font-size: clamp(2.5rem, 4.5vw, 5.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  margin: 1rem 0 1.5rem;
+}
+.body {
+  color: #c3c3bf;
+  font-size: clamp(1rem, 1.4vw, 1.35rem);
+  line-height: 1.65;
+  max-width: 42rem;
+}
+.tags {
+  margin-top: 2rem;
+}
+.outro {
+  padding: clamp(5rem, 12vw, 12rem) var(--gutter) 0;
+}
+.closing {
+  font-size: clamp(2.5rem, 6.5vw, 7rem);
+  letter-spacing: -0.065em;
+  line-height: 1.08;
+  margin: 3rem 0 5rem;
+}
+.closing span {
+  display: block;
+  color: #a6a6a3;
+}
+.next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #efeee9;
+  color: #171717;
+  padding: clamp(1.5rem, 4vw, 4rem);
+  text-decoration: none;
+  font-size: clamp(2.5rem, 6vw, 6rem);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+.next small {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.next svg {
+  width: clamp(2rem, 5vw, 5rem);
+  height: auto;
+  transition: transform 0.25s;
+}
+.next:hover svg {
+  transform: translate(4px, 4px);
+}
+@media (max-width: 899px),
+  (max-height: 699px),
+  (prefers-reduced-motion: reduce) {
+  .stage {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .sidebar {
+    display: none;
+  }
+  .chapter {
+    min-height: auto;
+    padding: 4rem 0;
+  }
+  .intro {
+    min-height: 75svh;
+  }
+  .number {
+    font-size: 5rem;
+  }
+}
+@media (max-width: 600px) {
+  .meta {
+    font-size: 0.65rem;
+  }
+  .meta > span {
+    max-width: 12rem;
+  }
+  .manifesto {
+    font-size: clamp(2.5rem, 10vw, 4.5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about * {
+    transition: none !important;
+  }
+}
