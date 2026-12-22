@@ -64,15 +64,6 @@ export default function Projects() {
           <ArrowRight aria-hidden="true" />
         </Link>
       </div>
-
-      <div className={styles.outro}>
-        <a className={styles.next} href="#publications">
-          <span>
-            <small>05 / Up next</small>Publications.
-          </span>
-          <ArrowDownRight aria-hidden="true" />
-        </a>
-      </div>
     </section>
   );
 }
