@@ -148,7 +148,7 @@
   font-size: clamp(2.5rem, 6.5vw, 7rem);
   letter-spacing: -0.065em;
   line-height: 1.08;
-  margin: 3rem 0 5rem;
+  margin: 3rem 0 0;
 }
 .closing span {
   display: block;
