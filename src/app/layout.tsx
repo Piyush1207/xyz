@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Geist, Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import SmoothScroll from "@/components/SmoothScroll";
 import SocialDock from "@/components/SocialDock";
 
 const preloaderInit = `(function(){var d=document.documentElement;d.setAttribute("data-pl",location.pathname==="/"?"active":"skip");setTimeout(function(){if(d.getAttribute("data-pl")==="active"){d.setAttribute("data-pl","failsafe")}},10000)})();`;
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body suppressHydrationWarning className="min-h-full">
         <a href="#main" className="skip-link">Skip to content</a>
+        <SmoothScroll />
         <Navbar />
         <SocialDock />
         {children}

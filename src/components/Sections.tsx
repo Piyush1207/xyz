@@ -5,6 +5,7 @@ import About from "@/components/About";
 import Education from "@/components/Education";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Skills from "@/components/Skills";
 import Publications from "@/components/Publications";
 import { SECTIONS } from "@/lib/sections";
 
@@ -29,7 +30,7 @@ export default function Sections() {
 
   return (
     <>
-      {SECTIONS.map((s) => s.id === "about" ? <About key={s.id} /> : s.id === "education" ? <Education key={s.id} /> : s.id === "experience" ? <Experience key={s.id} /> : s.id === "projects" ? <Projects key={s.id} /> : s.id === "publications" ? <Publications key={s.id} /> : (
+      {SECTIONS.map((s) => s.id === "skills" ? <Skills key={s.id} /> : s.id === "about" ? <About key={s.id} /> : s.id === "education" ? <Education key={s.id} /> : s.id === "experience" ? <Experience key={s.id} /> : s.id === "projects" ? <Projects key={s.id} /> : s.id === "publications" ? <Publications key={s.id} /> : (
         <section
           key={s.id}
           id={s.id}

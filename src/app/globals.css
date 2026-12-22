@@ -225,6 +225,15 @@ html[data-pl="failsafe"] [data-reveal] {
   user-select: none;
 }
 
+html.lenis-smooth { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .portfolio-hero { view-timeline-name: --hero-scroll; }
+    .hero-portrait { animation: hero-depth linear both; animation-timeline: --hero-scroll; animation-range: exit 0% exit 100%; }
+    @keyframes hero-depth { to { translate: 0 12%; scale: 1.06; } }
+  }
+}
+
 /* Marquee layers */
 
 .hero-back-layer,
