@@ -47,6 +47,18 @@ export default function Navbar() {
     };
   }, []);
 
+  // Prevent body scroll when menu is open on mobile
+  useEffect(() => {
+    if (open) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
   return (
     <>
       <header
@@ -55,7 +67,7 @@ export default function Navbar() {
         onFocusCapture={() => setHidden(false)}
         className={[
           "site-header fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto] items-center md:grid-cols-[1fr_auto_1fr]",
-          "px-[clamp(1.25rem,4vw,3rem)] pb-2 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)]",
+          "px-[clamp(1rem,3vw,2rem)] pb-2 pt-[calc(env(safe-area-inset-top,0px)+0.5rem)]",
           // Dark text over the grey hero (white on #999e9f fails AA); light text once the bar is solid.
           solid
             ? "bg-[rgb(13_18_32/0.85)] text-[var(--ink)] shadow-[0_1px_0_rgb(255_255_255/0.06),0_8px_24px_rgb(0_0_0/0.25)] backdrop-blur-md"
@@ -70,7 +82,7 @@ export default function Navbar() {
           inert={open}
           data-header-fade
           aria-label="Dr. Nitin Satpute, home"
-          className="group inline-flex min-h-11 items-center justify-self-start text-[15px] font-medium"
+          className="group inline-flex min-h-11 items-center justify-self-start text-[clamp(13px,1.8vw,15px)] font-medium truncate"
         >
           <span className={UNDERLINE}>© Dr. Nitin Satpute</span>
         </a>
@@ -83,7 +95,7 @@ export default function Navbar() {
           aria-controls="main-menu"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((o) => !o)}
-          className="group inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-self-end px-1 font-display text-[clamp(1.75rem,2.6vw,2.75rem)] uppercase leading-none md:justify-self-center"
+          className="group inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-self-end px-1 font-display text-[clamp(1.5rem,2.2vw,2.5rem)] uppercase leading-none md:justify-self-center touch-manipulation"
         >
           {/* Both labels share one grid cell; GSAP rolls them through the overflow mask. */}
           <span className={`${UNDERLINE} grid overflow-hidden text-center`}>
@@ -101,7 +113,7 @@ export default function Navbar() {
             href={linkedin.href}
             inert={open}
             data-header-fade
-            className="group hidden min-h-11 items-center justify-self-end text-[15px] font-medium md:inline-flex"
+            className="group hidden min-h-11 items-center justify-self-end text-[clamp(13px,1.8vw,15px)] font-medium md:inline-flex"
           >
             <span className={UNDERLINE}>{linkedin.label}</span>
           </a>

@@ -1,0 +1,15 @@
+.section { --paper:#efeee9; --ink:#1e252a; --blue:#274582; --sheet:#e1e8ee; --rule:#abb5bf; background:var(--paper); color:var(--ink); padding:clamp(5rem,8vw,8rem) clamp(1.5rem,8vw,8rem); }
+.meta,.kicker,.example span {text-transform:uppercase;letter-spacing:.1em;font-size:.875rem;line-height:1.4}
+.meta {display:flex;justify-content:space-between}
+.title {margin:clamp(2rem,4vw,4rem) 0;font-size:clamp(3.4rem,8vw,9rem);font-weight:500;letter-spacing:-.07em;line-height:1}
+.tabs {display:flex;align-items:end;gap:3px}
+.tabs button {background:var(--sheet);color:var(--ink);padding:.9rem clamp(.7rem,2vw,2rem);min-height:48px;border-radius:9px 18px 0 0;font-weight:500;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:var(--paper)}
+.tabs button:focus-visible,.sheet:focus-visible,.example:focus-visible {outline:2px solid var(--blue);outline-offset:2px;position:relative;z-index:1}
+.sheet {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-content:start;gap:2rem clamp(1.5rem,4vw,4rem);padding:clamp(1.5rem,3.5vw,4rem);border-top:4px solid var(--blue);background:var(--sheet);color:var(--ink);border-radius:0 0 8px 8px}
+.sheet[hidden]{display:none}.heading h3 {font-size:clamp(2rem,3.8vw,4.5rem);letter-spacing:-.055em;font-weight:500;line-height:1.04;margin:.9rem 0}.heading p{color:var(--blue)}
+.entries {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;column-gap:1.5rem}
+.entries li {display:flex;align-items:baseline;gap:.65rem;padding:.75rem 0;border-top:1px solid var(--rule);line-height:1.45;overflow-wrap:anywhere}.icon {display:inline-flex;align-self:flex-start;align-items:center;justify-content:center;min-width:18px;height:1.45em;color:var(--blue)}
+.example {grid-column:1/-1;display:flex;align-items:center;gap:1rem;border-top:1px solid var(--rule);padding-top:1rem;line-height:1.4}.example span,.example svg{color:var(--blue);flex:none}.example:hover{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:740px){.sheet{grid-template-columns:minmax(0,1fr);gap:1.25rem}.tabs button{flex:1;padding:.8rem .3rem;font-size:.9rem}.example{display:block}.example span{display:block;margin-bottom:.4rem}.example svg{display:inline;margin-left:.3rem}}
+@media(max-width:480px){.entries{grid-template-columns:1fr}}
